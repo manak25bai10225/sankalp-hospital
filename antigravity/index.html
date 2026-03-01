@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sankalp Hospital – 3D Anti-Gravity Medical Experience | Agra</title>
+    <meta name="description"
+        content="Experience Sankalp Hospital in Agra — an immersive 3D anti-gravity web experience led by Dr. Reetesh Bansal and Dr. Anshu Agarwal." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Outfit:wght@200;300;400;600;700;900&display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#258cf4",
+                        "background-dark": "#0b1116",
+                        "surface-dark": "#1a2632",
+                    },
+                    fontFamily: { display: ["Space Grotesk", "sans-serif"], body: ["Outfit", "sans-serif"] },
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body class="bg-background-dark font-body text-slate-100 overflow-x-hidden">
+
+    <!-- LOADER -->
+    <div id="loader">
+        <div class="loader-inner">
+            <div class="loader-cross">✚</div>
+            <div class="loader-text">SANKALP HOSPITAL</div>
+            <div class="loader-sub">Initializing Medical Universe…</div>
+            <div class="loader-bar">
+                <div class="loader-fill" id="loaderFill"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- NAVBAR -->
+    <nav id="navbar">
+        <div class="flex items-center gap-3">
+            <span class="material-symbols-outlined text-primary text-2xl">local_hospital</span>
+            <span class="nav-logo">SANKALP</span>
+        </div>
+        <div class="nav-links">
+            <a href="#home" class="nav-link" data-section="0">Home</a>
+            <a href="#about" class="nav-link" data-section="1">About</a>
+            <a href="#doctors" class="nav-link" data-section="2">Doctors</a>
+            <a href="#services" class="nav-link" data-section="3">Services</a>
+            <a href="#testimonials" class="nav-link" data-section="4">Reviews</a>
+            <a href="#contact" class="nav-link" data-section="5">Contact</a>
+        </div>
+        <button class="nav-cta" id="bookBtn">
+            <span class="material-symbols-outlined text-sm">calendar_month</span> Book Appointment
+        </button>
+    </nav>
+
+    <!-- SCROLL DOTS -->
+    <div id="scrollIndicator">
+        <div class="scroll-dot active" data-section="0"></div>
+        <div class="scroll-dot" data-section="1"></div>
+        <div class="scroll-dot" data-section="2"></div>
+        <div class="scroll-dot" data-section="3"></div>
+        <div class="scroll-dot" data-section="4"></div>
+        <div class="scroll-dot" data-section="5"></div>
+    </div>
+
+    <!-- THREE.JS CANVAS -->
+    <canvas id="bg"></canvas>
+
+    <div id="app">
+
+        <!-- ===== HOME ===== -->
+        <section class="scene-section" id="home" data-index="0">
+            <div class="max-w-7xl mx-auto w-full grid lg:grid-cols-2 gap-12 items-center px-6 pt-8">
+                <!-- Left -->
+                <div class="flex flex-col gap-6">
+                    <div
+                        class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-primary/30 bg-primary/10 text-primary text-xs font-bold uppercase tracking-widest w-fit float-badge">
+                        <span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+                        Zero-Gravity Healthcare · Agra
+                    </div>
+                    <h1 class="text-6xl lg:text-7xl font-black leading-[1.0] tracking-tight">
+                        <span class="block text-slate-400 text-2xl font-light tracking-widest mb-1">Welcome to</span>
+                        <span
+                            class="text-transparent bg-clip-text bg-gradient-to-br from-white via-white to-slate-400 drop-shadow-[0_0_30px_rgba(255,255,255,0.1)]">SANKALP</span><br />
+                        <span class="text-xl font-light tracking-[0.4em] text-slate-400">HOSPITAL</span>
+                    </h1>
+                    <div
+                        class="p-5 rounded-2xl border border-white/10 bg-[rgba(22,30,40,0.6)] backdrop-blur-xl max-w-lg shadow-[0_8px_32px_0_rgba(0,0,0,0.4)]">
+                        <h3 class="text-lg text-white font-semibold mb-2">Dr. Reetesh Bansal &amp; Dr. Anshu Agarwal
+                        </h3>
+                        <p class="text-slate-400 leading-relaxed text-sm">Delivering compassionate, comprehensive
+                            medical care in a state-of-the-art environment in the heart of Agra.</p>
+                    </div>
+                    <div class="flex flex-wrap gap-4">
+                        <button id="exploreBtn"
+                            class="flex items-center gap-2 px-7 py-4 bg-primary text-white rounded-xl font-bold text-base hover:bg-blue-500 transition-all shadow-[0_0_30px_rgba(37,140,244,0.4)] border border-primary/50">
+                            Explore Services <span class="material-symbols-outlined">arrow_forward</span>
+                        </button>
+                        <button id="callBtn"
+                            class="flex items-center gap-2 px-7 py-4 bg-white/5 text-white border border-white/10 rounded-xl font-bold hover:bg-white/10 transition-all backdrop-blur-md">
+                            <span class="material-symbols-outlined">call</span> Call Now
+                        </button>
+                    </div>
+                    <!-- Stats -->
+                    <div class="flex gap-3 mt-2">
+                        <div class="glass-card p-4 text-center flex-1 float-card">
+                            <p class="text-2xl font-black text-primary">13+</p>
+                            <p class="text-xs text-slate-400 mt-1">Years Experience</p>
+                        </div>
+                        <div class="glass-card p-4 text-center flex-1 float-card" style="animation-delay:.35s">
+                            <p class="text-2xl font-black text-primary">4.3★</p>
+                            <p class="text-xs text-slate-400 mt-1">Patient Rating</p>
+                        </div>
+                        <div class="glass-card p-4 text-center flex-1 float-card" style="animation-delay:.7s">
+                            <p class="text-2xl font-black text-primary">₹200</p>
+                            <p class="text-xs text-slate-400 mt-1">Consult Fee</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Right: 3D Visual -->
+                <div class="relative h-[480px] flex items-center justify-center">
+                    <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+                        <div
+                            class="w-[380px] h-[380px] rounded-full border border-primary/20 animate-[spin_12s_linear_infinite]">
+                        </div>
+                        <div
+                            class="absolute w-[480px] h-[480px] rounded-full border border-white/5 animate-[spin_18s_linear_infinite_reverse] rotate-45">
+                        </div>
+                    </div>
+                    <!-- Central card -->
+                    <div
+                        class="relative z-10 w-64 h-64 rounded-3xl border border-white/10 shadow-[0_0_80px_rgba(37,140,244,0.2)] bg-[rgba(16,25,34,0.7)] backdrop-blur-sm flex items-center justify-center cursor-pointer group float-card">
+                        <div
+                            class="absolute inset-0 bg-primary/10 rounded-3xl blur-xl group-hover:bg-primary/20 transition-all">
+                        </div>
+                        <div class="relative z-10 flex flex-col items-center gap-2">
+                            <div
+                                class="w-20 h-20 bg-primary rounded-full flex items-center justify-center shadow-[0_0_40px_rgba(37,140,244,0.6)]">
+                                <span class="material-symbols-outlined text-white text-5xl">local_hospital</span>
+                            </div>
+                            <span class="text-2xl font-black tracking-widest upper text-white">SANKALP</span>
+                            <span class="text-primary text-xs tracking-[0.2em]">HOSPITAL · AGRA</span>
+                        </div>
+                        <!-- Floating HUD chips -->
+                        <div
+                            class="absolute -top-9 -right-12 px-3 py-1.5 bg-[rgba(16,25,34,0.9)] border border-primary/30 rounded-lg backdrop-blur-md animate-bounce text-xs text-white flex items-center gap-1.5">
+                            <span class="material-symbols-outlined text-green-400 text-sm">ecg_heart</span> Vitals:
+                            Normal
+                        </div>
+                        <div class="absolute -bottom-7 -left-14 px-3 py-1.5 bg-[rgba(16,25,34,0.9)] border border-primary/30 rounded-lg backdrop-blur-md animate-bounce delay-500 text-xs text-white flex items-center gap-1.5"
+                            style="animation-delay:0.7s">
+                            <span class="material-symbols-outlined text-primary text-sm">science</span> Nanotech: Active
+                        </div>
+                    </div>
+                    <!-- Clinic diorama -->
+                    <div class="absolute bottom-0 right-0 w-48 h-36 rounded-2xl overflow-hidden border border-white/10 shadow-xl float-card"
+                        style="animation-delay:0.5s">
+                        <img src="clinic_exterior.png" alt="Sankalp Clinic" class="w-full h-full object-cover" />
+                        <div
+                            class="absolute bottom-2 left-2 text-xs bg-black/60 text-primary px-2 py-0.5 rounded backdrop-blur-sm font-bold">
+                            Sikandra, Agra</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== ABOUT ===== -->
+        <section class="scene-section" id="about" data-index="1">
+            <div class="max-w-7xl mx-auto w-full px-6">
+                <div class="section-badge float-badge">Who We Are</div>
+                <h2 class="section-title">About <span class="glow-text">Sankalp</span></h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mt-8">
+                    <div class="holo-card glass-card float-card p-6 text-center">
+                        <div class="text-3xl mb-3">🏥</div>
+                        <h3 class="text-primary font-bold mb-2">Our Mission</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed">High-quality medical services with a
+                            patient-centric approach — from routine check-ups to specialized treatments.</p>
+                    </div>
+                    <div class="holo-card glass-card float-card p-6 text-center" style="animation-delay:.25s">
+                        <div class="text-3xl mb-3">💙</div>
+                        <h3 class="text-primary font-bold mb-2">Our Philosophy</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed">Compassionate care meets cutting-edge
+                            medicine. Every patient treated with dignity and personalized attention.</p>
+                    </div>
+                    <div class="holo-card glass-card float-card p-6 text-center" style="animation-delay:.5s">
+                        <div class="text-3xl mb-3">⚕️</div>
+                        <h3 class="text-primary font-bold mb-2">Our Expertise</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed">Chronic disease management, diabetes,
+                            hypertension, gynaecology, obstetrics, and infectious disease treatment.</p>
+                    </div>
+                    <div class="holo-card glass-card float-card p-6 text-center" style="animation-delay:.75s">
+                        <div class="text-3xl mb-3">📍</div>
+                        <h3 class="text-primary font-bold mb-2">Our Location</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed">V.S. Tower, Sector-3A, Sikandra, Vikas Colony
+                            — the heart of Agra's healthcare district.</p>
+                    </div>
+                </div>
+                <!-- Interior image -->
+                <div class="mt-8 rounded-2xl overflow-hidden border border-white/10 relative float-card max-h-52"
+                    style="animation-delay:.4s">
+                    <img src="clinic_interior.png" alt="Sankalp Clinic Interior" class="w-full object-cover"
+                        style="filter:brightness(.7) saturate(.8)" />
+                    <div
+                        class="absolute inset-0 bg-gradient-to-t from-[#0b1116] via-transparent to-transparent flex items-end p-6">
+                        <span class="text-primary font-bold tracking-widest text-sm uppercase">State-of-the-Art
+                            Facility</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== DOCTORS ===== -->
+        <section class="scene-section" id="doctors" data-index="2">
+            <div class="max-w-7xl mx-auto w-full px-6">
+                <div
+                    class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/30 text-primary text-xs font-bold uppercase tracking-widest mb-4 float-badge">
+                    <span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span> World-Class Specialists
+                </div>
+                <h2 class="section-title mb-8">Meet Our <span class="glow-text">Doctors</span></h2>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <!-- Dr. Reetesh -->
+                    <div
+                        class="group relative holographic-card rounded-2xl p-6 transition-all duration-500 hover:scale-[1.02] hover:-translate-y-2 float-card overflow-hidden">
+                        <div
+                            class="absolute inset-0 bg-[repeating-linear-gradient(0deg,transparent,transparent_19px,rgba(255,255,255,0.02)_20px),repeating-linear-gradient(90deg,transparent,transparent_19px,rgba(255,255,255,0.02)_20px)] opacity-50 pointer-events-none">
+                        </div>
+                        <div class="flex flex-col md:flex-row gap-6 items-start relative z-10">
+                            <div
+                                class="relative w-full md:w-44 aspect-square rounded-xl overflow-hidden border border-white/10 group-hover:border-primary/50 transition-colors shadow-2xl shrink-0">
+                                <div
+                                    class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent z-10">
+                                </div>
+                                <img src="dr_reetesh.png" alt="Dr. Reetesh Bansal"
+                                    class="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-110" />
+                                <div
+                                    class="absolute bottom-2 left-2 z-20 p-1.5 bg-[rgba(16,25,34,0.8)] backdrop-blur rounded border border-white/10">
+                                    <span class="material-symbols-outlined text-primary text-lg">medical_services</span>
+                                </div>
+                            </div>
+                            <div class="flex-1 flex flex-col gap-2">
+                                <h3
+                                    class="text-2xl font-display font-bold text-white group-hover:text-primary transition-colors">
+                                    Dr. Reetesh Bansal</h3>
+                                <p class="text-primary text-sm font-medium uppercase tracking-widest">General Physician
+                                    &amp; Diabetologist</p>
+                                <div class="h-px bg-gradient-to-r from-primary/50 via-primary/10 to-transparent my-1">
+                                </div>
+                                <p class="text-slate-400 text-sm leading-relaxed">Highly experienced in managing chronic
+                                    diseases like diabetes and hypertension. Dedicated to excellent, compassionate
+                                    patient care.</p>
+                                <div class="grid grid-cols-2 gap-3 mt-3">
+                                    <div class="bg-[rgba(26,38,50,0.5)] p-3 rounded border border-white/5">
+                                        <p class="text-[10px] text-slate-500 uppercase tracking-wider mb-1">Experience
+                                        </p>
+                                        <p class="text-white font-display font-bold">13+ Years</p>
+                                    </div>
+                                    <div class="bg-[rgba(26,38,50,0.5)] p-3 rounded border border-white/5">
+                                        <p class="text-[10px] text-slate-500 uppercase tracking-wider mb-1">
+                                            Qualification</p>
+                                        <p class="text-white font-display font-bold">MBBS, MD</p>
+                                    </div>
+                                </div>
+                                <div class="flex flex-wrap gap-2 mt-2">
+                                    <span class="tag">Diabetes</span><span class="tag">Hypertension</span><span
+                                        class="tag">General Medicine</span>
+                                </div>
+                                <div class="flex gap-3 mt-3">
+                                    <button onclick="document.getElementById('bookModal').classList.remove('hidden')"
+                                        class="flex-1 py-2 px-4 rounded bg-primary hover:bg-blue-500 text-white font-display font-bold text-sm transition-colors shadow-[0_0_15px_rgba(37,140,244,0.3)]">Book
+                                        Appointment</button>
+                                    <button
+                                        class="py-2 px-3 rounded border border-white/10 hover:border-primary/50 text-white hover:bg-white/5 transition-colors"><span
+                                            class="material-symbols-outlined text-sm">calendar_add_on</span></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Dr. Anshu -->
+                    <div class="group relative holographic-card rounded-2xl p-6 transition-all duration-500 hover:scale-[1.02] hover:-translate-y-2 float-card overflow-hidden"
+                        style="animation-delay:.4s">
+                        <div
+                            class="absolute inset-0 bg-[repeating-linear-gradient(0deg,transparent,transparent_19px,rgba(255,255,255,0.02)_20px),repeating-linear-gradient(90deg,transparent,transparent_19px,rgba(255,255,255,0.02)_20px)] opacity-50 pointer-events-none">
+                        </div>
+                        <div class="flex flex-col md:flex-row gap-6 items-start relative z-10">
+                            <div
+                                class="relative w-full md:w-44 aspect-square rounded-xl overflow-hidden border border-white/10 group-hover:border-primary/50 transition-colors shadow-2xl shrink-0">
+                                <div
+                                    class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent z-10">
+                                </div>
+                                <img src="dr_anshu.png" alt="Dr. Anshu Agarwal"
+                                    class="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-110" />
+                                <div
+                                    class="absolute bottom-2 left-2 z-20 p-1.5 bg-[rgba(16,25,34,0.8)] backdrop-blur rounded border border-white/10">
+                                    <span class="material-symbols-outlined text-primary text-lg">female</span>
+                                </div>
+                            </div>
+                            <div class="flex-1 flex flex-col gap-2">
+                                <h3
+                                    class="text-2xl font-display font-bold text-white group-hover:text-primary transition-colors">
+                                    Dr. Anshu Agarwal</h3>
+                                <p class="text-primary text-sm font-medium uppercase tracking-widest">Gynaecologist
+                                    &amp; Obstetrician</p>
+                                <div class="h-px bg-gradient-to-r from-primary/50 via-primary/10 to-transparent my-1">
+                                </div>
+                                <p class="text-slate-400 text-sm leading-relaxed">Skilled in comprehensive women's
+                                    health, providing expert gynaecological and obstetric services with dedication and
+                                    compassion.</p>
+                                <div class="grid grid-cols-2 gap-3 mt-3">
+                                    <div class="bg-[rgba(26,38,50,0.5)] p-3 rounded border border-white/5">
+                                        <p class="text-[10px] text-slate-500 uppercase tracking-wider mb-1">Experience
+                                        </p>
+                                        <p class="text-white font-display font-bold">7+ Years</p>
+                                    </div>
+                                    <div class="bg-[rgba(26,38,50,0.5)] p-3 rounded border border-white/5">
+                                        <p class="text-[10px] text-slate-500 uppercase tracking-wider mb-1">
+                                            Qualification</p>
+                                        <p class="text-white font-display font-bold">MBBS, MS</p>
+                                    </div>
+                                </div>
+                                <div class="flex flex-wrap gap-2 mt-2">
+                                    <span class="tag">Gynaecology</span><span class="tag">Obstetrics</span><span
+                                        class="tag">Women's Health</span>
+                                </div>
+                                <div class="flex gap-3 mt-3">
+                                    <button onclick="document.getElementById('bookModal').classList.remove('hidden')"
+                                        class="flex-1 py-2 px-4 rounded bg-primary hover:bg-blue-500 text-white font-display font-bold text-sm transition-colors shadow-[0_0_15px_rgba(37,140,244,0.3)]">Book
+                                        Appointment</button>
+                                    <button
+                                        class="py-2 px-3 rounded border border-white/10 hover:border-primary/50 text-white hover:bg-white/5 transition-colors"><span
+                                            class="material-symbols-outlined text-sm">calendar_add_on</span></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Stats HUD -->
+                <div class="mt-10 glass-card rounded-xl p-7 border-t border-primary/20 relative overflow-hidden float-card"
+                    style="animation-delay:.3s">
+                    <div
+                        class="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-primary to-transparent opacity-60">
+                    </div>
+                    <div class="flex flex-wrap gap-8 justify-around items-center">
+                        <div class="flex flex-col items-center gap-2">
+                            <div
+                                class="w-12 h-12 rounded-full bg-[rgba(26,38,50,0.8)] flex items-center justify-center border border-white/10">
+                                <span class="material-symbols-outlined text-primary text-2xl">timeline</span></div>
+                            <p class="text-3xl font-display font-bold text-white">20+</p>
+                            <p class="text-slate-400 text-xs uppercase tracking-wider">Years Combined</p>
+                        </div>
+                        <div
+                            class="w-px h-14 bg-gradient-to-b from-transparent via-white/10 to-transparent hidden md:block">
+                        </div>
+                        <div class="flex flex-col items-center gap-2">
+                            <div
+                                class="w-12 h-12 rounded-full bg-[rgba(26,38,50,0.8)] flex items-center justify-center border border-white/10">
+                                <span class="material-symbols-outlined text-primary text-2xl">sentiment_satisfied</span>
+                            </div>
+                            <p class="text-3xl font-display font-bold text-white">4.3★</p>
+                            <p class="text-slate-400 text-xs uppercase tracking-wider">Patient Rating</p>
+                        </div>
+                        <div
+                            class="w-px h-14 bg-gradient-to-b from-transparent via-white/10 to-transparent hidden md:block">
+                        </div>
+                        <div class="flex flex-col items-center gap-2">
+                            <div
+                                class="w-12 h-12 rounded-full bg-[rgba(26,38,50,0.8)] flex items-center justify-center border border-white/10">
+                                <span class="material-symbols-outlined text-primary text-2xl">groups</span></div>
+                            <p class="text-3xl font-display font-bold text-white">29+</p>
+                            <p class="text-slate-400 text-xs uppercase tracking-wider">Reviews</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== SERVICES ===== -->
+        <section class="scene-section" id="services" data-index="3">
+            <div class="max-w-7xl mx-auto w-full px-6">
+                <div
+                    class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-bold uppercase tracking-widest mb-4 float-badge">
+                    <span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span> Interactive Service Map
+                </div>
+                <h2 class="section-title">Constellation of <span class="glow-text">Care</span></h2>
+                <p class="text-slate-400 mb-8">Hover to explore our advanced medical departments.</p>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Sphere cards -->
+                    <div
+                        class="group relative h-[360px] float-card rounded-[2rem] border border-white/8 bg-gradient-to-b from-slate-800/80 to-slate-900/90 overflow-hidden hover:border-primary/50 hover:shadow-[0_0_40px_rgba(37,140,244,0.15)] transition-all duration-500">
+                        <div
+                            class="h-1/2 flex items-center justify-center bg-gradient-to-b from-primary/5 to-transparent relative">
+                            <div
+                                class="w-28 h-28 rounded-full relative shadow-[0_0_60px_rgba(37,140,244,0.4)] group-hover:scale-110 transition-transform duration-700">
+                                <div
+                                    class="absolute inset-0 rounded-full bg-gradient-to-br from-cyan-300/20 to-primary/80 backdrop-blur-md border border-white/20">
+                                </div>
+                                <div class="absolute inset-0 flex items-center justify-center"><span
+                                        class="material-symbols-outlined text-white text-5xl">medical_services</span>
+                                </div>
+                                <div
+                                    class="absolute inset-[-18px] border border-primary/20 rounded-full rotate-45 skew-x-12">
+                                </div>
+                            </div>
+                        </div>
+                        <div
+                            class="h-1/2 p-6 flex flex-col justify-between bg-slate-900/40 backdrop-blur-xl border-t border-white/5">
+                            <div>
+                                <h3
+                                    class="text-xl font-bold text-white mb-1 group-hover:text-primary transition-colors">
+                                    General Check-ups</h3>
+                                <p class="text-slate-400 text-xs leading-relaxed">Comprehensive routine examinations to
+                                    monitor your overall health and catch issues early.</p>
+                            </div>
+                            <button onclick="document.getElementById('bookModal').classList.remove('hidden')"
+                                class="self-end w-10 h-10 rounded-full bg-white/5 hover:bg-primary text-primary hover:text-white flex items-center justify-center transition-all border border-white/10"><span
+                                    class="material-symbols-outlined">arrow_forward</span></button>
+                        </div>
+                    </div>
+                    <div class="group relative h-[360px] float-card rounded-[2rem] border border-white/8 bg-gradient-to-b from-slate-800/80 to-slate-900/90 overflow-hidden hover:border-rose-500/50 hover:shadow-[0_0_40px_rgba(244,63,94,0.15)] transition-all duration-500"
+                        style="animation-delay:.3s">
+                        <div
+                            class="h-1/2 flex items-center justify-center bg-gradient-to-b from-rose-500/5 to-transparent relative">
+                            <div
+                                class="w-28 h-28 rounded-full relative shadow-[0_0_60px_rgba(244,63,94,0.4)] group-hover:scale-110 transition-transform duration-700">
+                                <div
+                                    class="absolute inset-0 rounded-full bg-gradient-to-br from-rose-300/20 to-rose-600/80 backdrop-blur-md border border-white/20">
+                                </div>
+                                <div class="absolute inset-0 flex items-center justify-center"><span
+                                        class="material-symbols-outlined text-white text-5xl">vital_signs</span></div>
+                                <div
+                                    class="absolute inset-[-18px] border border-rose-500/20 rounded-full -rotate-12 skew-y-6">
+                                </div>
+                            </div>
+                        </div>
+                        <div
+                            class="h-1/2 p-6 flex flex-col justify-between bg-slate-900/40 backdrop-blur-xl border-t border-white/5">
+                            <div>
+                                <h3
+                                    class="text-xl font-bold text-white mb-1 group-hover:text-rose-400 transition-colors">
+                                    Chronic Disease Mgmt.</h3>
+                                <p class="text-slate-400 text-xs leading-relaxed">Expert management of diabetes and
+                                    hypertension for a better quality of life.</p>
+                            </div>
+                            <button onclick="document.getElementById('bookModal').classList.remove('hidden')"
+                                class="self-end w-10 h-10 rounded-full bg-white/5 hover:bg-rose-500 text-rose-400 hover:text-white flex items-center justify-center transition-all border border-white/10"><span
+                                    class="material-symbols-outlined">arrow_forward</span></button>
+                        </div>
+                    </div>
+                    <div class="group relative h-[360px] float-card rounded-[2rem] border border-white/8 bg-gradient-to-b from-slate-800/80 to-slate-900/90 overflow-hidden hover:border-amber-500/50 hover:shadow-[0_0_40px_rgba(245,158,11,0.15)] transition-all duration-500"
+                        style="animation-delay:.6s">
+                        <div
+                            class="h-1/2 flex items-center justify-center bg-gradient-to-b from-amber-500/5 to-transparent relative">
+                            <div
+                                class="w-28 h-28 rounded-full relative shadow-[0_0_60px_rgba(245,158,11,0.4)] group-hover:scale-110 transition-transform duration-700">
+                                <div
+                                    class="absolute inset-0 rounded-full bg-gradient-to-br from-amber-300/20 to-amber-600/80 backdrop-blur-md border border-white/20">
+                                </div>
+                                <div class="absolute inset-0 flex items-center justify-center"><span
+                                        class="material-symbols-outlined text-white text-5xl">thermostat</span></div>
+                                <div
+                                    class="absolute inset-[-30px] border border-amber-500/10 rounded-full rotate-[60deg]">
+                                </div>
+                            </div>
+                        </div>
+                        <div
+                            class="h-1/2 p-6 flex flex-col justify-between bg-slate-900/40 backdrop-blur-xl border-t border-white/5">
+                            <div>
+                                <h3
+                                    class="text-xl font-bold text-white mb-1 group-hover:text-amber-400 transition-colors">
+                                    Fever Treatment</h3>
+                                <p class="text-slate-400 text-xs leading-relaxed">Rapid diagnosis and targeted treatment
+                                    for all types of fever and viral infections.</p>
+                            </div>
+                            <button onclick="document.getElementById('bookModal').classList.remove('hidden')"
+                                class="self-end w-10 h-10 rounded-full bg-white/5 hover:bg-amber-500 text-amber-400 hover:text-white flex items-center justify-center transition-all border border-white/10"><span
+                                    class="material-symbols-outlined">arrow_forward</span></button>
+                        </div>
+                    </div>
+                    <div class="group relative h-[360px] float-card rounded-[2rem] border border-white/8 bg-gradient-to-b from-slate-800/80 to-slate-900/90 overflow-hidden hover:border-emerald-500/50 hover:shadow-[0_0_40px_rgba(16,185,129,0.15)] transition-all duration-500"
+                        style="animation-delay:.2s">
+                        <div
+                            class="h-1/2 flex items-center justify-center bg-gradient-to-b from-emerald-500/5 to-transparent relative">
+                            <div
+                                class="w-28 h-28 rounded-full relative shadow-[0_0_60px_rgba(16,185,129,0.4)] group-hover:scale-110 transition-transform duration-700">
+                                <div
+                                    class="absolute inset-0 rounded-full bg-gradient-to-br from-emerald-300/20 to-emerald-600/80 backdrop-blur-md border border-white/20">
+                                </div>
+                                <div class="absolute inset-0 flex items-center justify-center"><span
+                                        class="material-symbols-outlined text-white text-5xl">coronavirus</span></div>
+                            </div>
+                        </div>
+                        <div
+                            class="h-1/2 p-6 flex flex-col justify-between bg-slate-900/40 backdrop-blur-xl border-t border-white/5">
+                            <div>
+                                <h3
+                                    class="text-xl font-bold text-white mb-1 group-hover:text-emerald-400 transition-colors">
+                                    Infectious Disease</h3>
+                                <p class="text-slate-400 text-xs leading-relaxed">Diagnosis and management of infectious
+                                    diseases with cutting-edge treatment protocols.</p>
+                            </div>
+                            <button onclick="document.getElementById('bookModal').classList.remove('hidden')"
+                                class="self-end w-10 h-10 rounded-full bg-white/5 hover:bg-emerald-500 text-emerald-400 hover:text-white flex items-center justify-center transition-all border border-white/10"><span
+                                    class="material-symbols-outlined">arrow_forward</span></button>
+                        </div>
+                    </div>
+                    <div class="group relative h-[360px] float-card rounded-[2rem] border border-white/8 bg-gradient-to-b from-slate-800/80 to-slate-900/90 overflow-hidden hover:border-purple-500/50 hover:shadow-[0_0_40px_rgba(168,85,247,0.15)] transition-all duration-500"
+                        style="animation-delay:.5s">
+                        <div
+                            class="h-1/2 flex items-center justify-center bg-gradient-to-b from-purple-500/5 to-transparent relative">
+                            <div
+                                class="w-28 h-28 rounded-full relative shadow-[0_0_60px_rgba(168,85,247,0.4)] group-hover:scale-110 transition-transform duration-700">
+                                <div
+                                    class="absolute inset-0 rounded-full bg-gradient-to-br from-purple-300/20 to-purple-600/80 backdrop-blur-md border border-white/20">
+                                </div>
+                                <div class="absolute inset-0 flex items-center justify-center"><span
+                                        class="material-symbols-outlined text-white text-5xl">woman</span></div>
+                            </div>
+                        </div>
+                        <div
+                            class="h-1/2 p-6 flex flex-col justify-between bg-slate-900/40 backdrop-blur-xl border-t border-white/5">
+                            <div>
+                                <h3
+                                    class="text-xl font-bold text-white mb-1 group-hover:text-purple-400 transition-colors">
+                                    Gynaecology</h3>
+                                <p class="text-slate-400 text-xs leading-relaxed">Women's health centre focused on
+                                    maternity, reproductive health and wellness screening.</p>
+                            </div>
+                            <button onclick="document.getElementById('bookModal').classList.remove('hidden')"
+                                class="self-end w-10 h-10 rounded-full bg-white/5 hover:bg-purple-500 text-purple-400 hover:text-white flex items-center justify-center transition-all border border-white/10"><span
+                                    class="material-symbols-outlined">arrow_forward</span></button>
+                        </div>
+                    </div>
+                    <div class="group relative h-[360px] float-card rounded-[2rem] border border-white/8 bg-gradient-to-b from-slate-800/80 to-slate-900/90 overflow-hidden hover:border-cyan-500/50 hover:shadow-[0_0_40px_rgba(6,182,212,0.15)] transition-all duration-500"
+                        style="animation-delay:.8s">
+                        <div
+                            class="h-1/2 flex items-center justify-center bg-gradient-to-b from-cyan-500/5 to-transparent relative">
+                            <div
+                                class="w-28 h-28 rounded-full relative shadow-[0_0_60px_rgba(6,182,212,0.4)] group-hover:scale-110 transition-transform duration-700">
+                                <div
+                                    class="absolute inset-0 rounded-full bg-gradient-to-br from-cyan-300/20 to-cyan-600/80 backdrop-blur-md border border-white/20">
+                                </div>
+                                <div class="absolute inset-0 flex items-center justify-center"><span
+                                        class="material-symbols-outlined text-white text-5xl">child_care</span></div>
+                            </div>
+                        </div>
+                        <div
+                            class="h-1/2 p-6 flex flex-col justify-between bg-slate-900/40 backdrop-blur-xl border-t border-white/5">
+                            <div>
+                                <h3
+                                    class="text-xl font-bold text-white mb-1 group-hover:text-cyan-400 transition-colors">
+                                    Obstetric Services</h3>
+                                <p class="text-slate-400 text-xs leading-relaxed">Comprehensive pregnancy care from
+                                    prenatal to postnatal, ensuring health of mother and child.</p>
+                            </div>
+                            <button onclick="document.getElementById('bookModal').classList.remove('hidden')"
+                                class="self-end w-10 h-10 rounded-full bg-white/5 hover:bg-cyan-500 text-cyan-400 hover:text-white flex items-center justify-center transition-all border border-white/10"><span
+                                    class="material-symbols-outlined">arrow_forward</span></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== TESTIMONIALS ===== -->
+        <section class="scene-section" id="testimonials" data-index="4">
+            <div class="max-w-7xl mx-auto w-full px-6">
+                <div class="section-badge float-badge">Patient Reviews</div>
+                <h2 class="section-title">What Patients <span class="glow-text">Say</span></h2>
+                <div class="rating-display glass-card float-card mb-8">
+                    <div class="stars">★★★★☆</div>
+                    <div class="rating-num">4.3<span class="text-base font-normal text-slate-400"> / 5</span></div>
+                    <div class="rating-source">Based on 29 verified reviews · Justdial</div>
+                </div>
+                <div class="bubbles-container" id="bubblesContainer">
+                    <div class="speech-bubble float-card glass-card" style="--bx:2%;--by:5%;--bd:0s">
+                        <p>"Dr. Bansal is incredibly knowledgeable and patient. Explained my diabetes management plan
+                            thoroughly."</p><span class="bubble-author">— Rajesh K.</span>
+                    </div>
+                    <div class="speech-bubble float-card glass-card" style="--bx:52%;--by:0%;--bd:0.5s">
+                        <p>"Best clinic in Agra! Excellent care and very professional staff. Highly recommended!"</p>
+                        <span class="bubble-author">— Priya S.</span>
+                    </div>
+                    <div class="speech-bubble float-card glass-card" style="--bx:18%;--by:50%;--bd:1s">
+                        <p>"Dr. Anshu Agarwal is wonderful. Compassionate and always available for her patients."</p>
+                        <span class="bubble-author">— Meera T.</span>
+                    </div>
+                    <div class="speech-bubble float-card glass-card" style="--bx:60%;--by:52%;--bd:1.5s">
+                        <p>"Quick diagnosis, effective treatment. Recovered completely from my fever within days."</p>
+                        <span class="bubble-author">— Amit V.</span>
+                    </div>
+                    <div class="speech-bubble float-card glass-card" style="--bx:3%;--by:72%;--bd:2s">
+                        <p>"Very affordable fees, top-notch quality of care. A blessing for Agra residents."</p><span
+                            class="bubble-author">— Sunita M.</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== CONTACT ===== -->
+        <section class="scene-section" id="contact" data-index="5">
+            <div class="max-w-7xl mx-auto w-full px-6">
+                <div class="section-badge float-badge">Find Us</div>
+                <h2 class="section-title">Visit <span class="glow-text">Sankalp</span></h2>
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mt-6">
+                    <!-- Map -->
+                    <div class="lg:col-span-8 flex flex-col gap-4">
+                        <div
+                            class="relative w-full h-[380px] rounded-2xl overflow-hidden border border-slate-800 shadow-xl group float-card">
+                            <div class="absolute inset-0 map-bg"></div>
+                            <div class="absolute inset-0 bg-slate-900/30 backdrop-blur-[1px]"></div>
+                            <!-- Roads -->
+                            <div class="absolute top-[40%] left-0 right-0 h-1.5 bg-primary/15 rounded"></div>
+                            <div class="absolute top-[65%] left-0 right-0 h-1.5 bg-primary/10 rounded"></div>
+                            <div class="absolute left-[35%] top-0 bottom-0 w-1.5 bg-primary/12 rounded"></div>
+                            <div class="absolute left-[70%] top-0 bottom-0 w-1.5 bg-primary/10 rounded"></div>
+                            <!-- Pin -->
+                            <div class="absolute top-1/2 left-[42%] -translate-x-1/2 -translate-y-1/2 flex flex-col items-center"
+                                id="mapPin">
+                                <div class="relative">
+                                    <div class="w-4 h-4 bg-primary rounded-full animate-ping absolute opacity-75"></div>
+                                    <div
+                                        class="w-4 h-4 bg-primary rounded-full relative shadow-[0_0_20px_rgba(37,140,244,0.8)] border-2 border-white z-10">
+                                    </div>
+                                </div>
+                                <div
+                                    class="mt-3 bg-[rgba(16,25,34,0.85)] backdrop-blur-md text-white px-4 py-2 rounded-lg border border-primary/30 shadow-lg text-sm text-center">
+                                    <p class="font-bold">Sankalp Hospital</p>
+                                    <p class="text-xs text-slate-300">Sikandra, Agra</p>
+                                </div>
+                            </div>
+                            <span
+                                class="absolute top-[18%] left-[12%] text-xs text-slate-400 bg-[rgba(16,25,34,0.6)] px-2 py-1 rounded border border-white/10">🕌
+                                Taj Mahal</span>
+                            <span
+                                class="absolute top-[70%] left-[62%] text-xs text-slate-400 bg-[rgba(16,25,34,0.6)] px-2 py-1 rounded border border-white/10">🏛️
+                                Agra Fort</span>
+                            <!-- Controls -->
+                            <div class="absolute top-4 right-4 flex flex-col gap-2">
+                                <button
+                                    class="size-9 flex items-center justify-center bg-[rgba(16,25,34,0.9)] backdrop-blur-md rounded-lg border border-slate-700 text-slate-300 hover:text-primary transition-colors"><span
+                                        class="material-symbols-outlined text-sm">add</span></button>
+                                <button
+                                    class="size-9 flex items-center justify-center bg-[rgba(16,25,34,0.9)] backdrop-blur-md rounded-lg border border-slate-700 text-slate-300 hover:text-primary transition-colors"><span
+                                        class="material-symbols-outlined text-sm">remove</span></button>
+                                <button onclick="window.open('https://maps.google.com/?q=Sikandra+Agra+UP','_blank')"
+                                    class="size-9 flex items-center justify-center bg-primary text-white rounded-lg hover:bg-blue-500 transition-colors"><span
+                                        class="material-symbols-outlined text-sm">near_me</span></button>
+                            </div>
+                            <div class="absolute bottom-4 right-4 flex gap-2">
+                                <button
+                                    onclick="window.open('https://maps.google.com/?q=Sankalp+Hospital+Sikandra+Agra','_blank')"
+                                    class="flex items-center gap-1.5 px-3 py-1.5 bg-[rgba(16,25,34,0.85)] backdrop-blur-md border border-slate-700 rounded-lg text-white text-xs hover:bg-[rgba(16,25,34,1)] transition-colors"><span
+                                        class="material-symbols-outlined text-sm">directions</span> Directions</button>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Info Panel -->
+                    <div class="lg:col-span-4 flex flex-col gap-5">
+                        <div class="glass-card rounded-2xl p-6 float-card flex flex-col gap-5">
+                            <h3 class="text-lg font-bold text-white flex items-center gap-2"><span
+                                    class="material-symbols-outlined text-primary">apartment</span> Contact Details</h3>
+                            <div class="space-y-4">
+                                <div class="flex gap-3 items-start group cursor-pointer">
+                                    <div
+                                        class="size-9 rounded-full bg-[rgba(26,38,50,0.8)] flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-colors shrink-0">
+                                        <span class="material-symbols-outlined text-sm">location_on</span></div>
+                                    <div>
+                                        <p
+                                            class="text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-0.5">
+                                            Address</p>
+                                        <p class="text-slate-200 text-sm font-medium">V.S. Tower, Sector-3A, Sikandra,
+                                            Agra</p>
+                                    </div>
+                                </div>
+                                <div class="flex gap-3 items-start group cursor-pointer"
+                                    onclick="window.location.href='tel:+919760160555'">
+                                    <div
+                                        class="size-9 rounded-full bg-[rgba(26,38,50,0.8)] flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-colors shrink-0">
+                                        <span class="material-symbols-outlined text-sm">call</span></div>
+                                    <div>
+                                        <p
+                                            class="text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-0.5">
+                                            Phone</p>
+                                        <p class="text-slate-200 text-sm font-medium">+91 97601 60555</p>
+                                    </div>
+                                </div>
+                                <div class="flex gap-3 items-start group cursor-pointer"
+                                    onclick="window.location.href='mailto:reeteshbansal@yahoo.com'">
+                                    <div
+                                        class="size-9 rounded-full bg-[rgba(26,38,50,0.8)] flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-colors shrink-0">
+                                        <span class="material-symbols-outlined text-sm">mail</span></div>
+                                    <div>
+                                        <p
+                                            class="text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-0.5">
+                                            Email</p>
+                                        <p class="text-slate-200 text-sm font-medium">reeteshbansal@yahoo.com</p>
+                                    </div>
+                                </div>
+                                <div class="flex gap-3 items-start">
+                                    <div
+                                        class="size-9 rounded-full bg-[rgba(26,38,50,0.8)] flex items-center justify-center text-primary shrink-0">
+                                        <span class="material-symbols-outlined text-sm">schedule</span></div>
+                                    <div>
+                                        <p
+                                            class="text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-0.5">
+                                            Hours</p>
+                                        <p class="text-slate-200 text-sm">Mon–Sat: 10AM–2PM &amp; 5PM–9PM</p>
+                                        <p class="text-slate-400 text-xs">Sunday: 10AM–2PM</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="flex flex-col gap-2 pt-2">
+                                <button onclick="document.getElementById('bookModal').classList.remove('hidden')"
+                                    class="w-full h-11 rounded-lg bg-primary hover:bg-blue-500 text-white font-bold flex items-center justify-center gap-2 transition-all shadow-lg shadow-primary/20 text-sm"><span
+                                        class="material-symbols-outlined text-sm">calendar_month</span> Book
+                                    Appointment</button>
+                                <button onclick="window.open('https://maps.google.com/?q=Sikandra+Agra+UP','_blank')"
+                                    class="w-full h-11 rounded-lg border border-slate-700 text-slate-200 font-bold flex items-center justify-center gap-2 hover:bg-white/5 transition-colors text-sm"><span
+                                        class="material-symbols-outlined text-sm">directions</span> Get
+                                    Directions</button>
+                            </div>
+                        </div>
+                        <!-- Fee card -->
+                        <div class="glass-card rounded-2xl p-5 float-card" style="animation-delay:.3s">
+                            <div class="flex items-center gap-2 mb-1"><span
+                                    class="material-symbols-outlined text-primary text-lg">payments</span><span
+                                    class="text-white font-bold">Consultation Fee</span></div>
+                            <p class="text-3xl font-black text-primary">₹200</p>
+                            <p class="text-slate-400 text-xs mt-1">as per Practo listing</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </div><!-- /#app -->
+
+    <!-- MODAL -->
+    <div id="bookModal" class="modal-overlay hidden">
+        <div class="modal glass-card">
+            <button class="modal-close" id="modalClose">✕</button>
+            <h3>Book an Appointment</h3>
+            <p class="modal-sub">Call us or reach out directly:</p>
+            <a href="tel:+919760160555" class="btn-primary btn-full"
+                style="display:flex;align-items:center;justify-content:center;gap:.5rem;text-decoration:none;margin:1rem 0">
+                <span class="material-symbols-outlined text-sm">call</span> +91 97601 60555
+            </a>
+            <a href="mailto:reeteshbansal@yahoo.com" class="btn-ghost btn-full"
+                style="display:flex;align-items:center;justify-content:center;gap:.5rem;text-decoration:none;margin:1rem 0">
+                <span class="material-symbols-outlined text-sm">mail</span> reeteshbansal@yahoo.com
+            </a>
+            <div class="modal-hours"><strong>Hours:</strong><br />Mon–Sat: 10:00 AM – 2:00 PM &amp; 5:00 PM – 9:00
+                PM<br />Sunday: 10:00 AM – 2:00 PM</div>
+        </div>
+    </div>
+
+    <script
+        type="importmap">{"imports":{"three":"https://unpkg.com/three@0.162.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.162.0/examples/jsm/"}}</script>
+    <script type="module" src="js/main.js"></script>
+</body>
+
+</html>
